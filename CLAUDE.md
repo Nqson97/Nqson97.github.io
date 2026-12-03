@@ -13,6 +13,14 @@ Modeled on https://www.twotinydice.com/forward/#/ — a card-game interaction:
 
 Everything lives in **one file**: `index.html` (~1050+ lines). No build step, no external JS/CSS libraries. Pure HTML/CSS/JS with the Pointer Events API for drag.
 
+## Landing state (added Dec 2026)
+
+The page opens on a **landing** state: `<body class="landing">` and `.field.landing`. The play field shows `#intro` (an "SN" card back, a short CV-based bio, stat chips and a `#startBtn` **Start Game** button) and **no hand is dealt**. While landing, `body.landing` makes the field taller (it borrows the empty hand space). `startGame()` removes both `landing` classes, calls `buildHand()` (cards deal in with the existing animation) and sets `#intro` hidden after the fade. The stat chips are computed: years = current year − 2019, projects = `PROJECTS.length`. Update the intro's "Now:" and "Worked on:" lines by hand when the CV changes.
+
+**Smoke tests must click `#startBtn` first** — before that there are 0 cards in the hand.
+
+Visual checks: the Browser pane CAN open `http://127.0.0.1:8642/` if you start `python -m http.server 8642 --bind 127.0.0.1` from the repo (it worked in Dec 2026, after failing earlier). Use `resize_window` for desktop (1366x768) and `mobile` presets. Stop the server afterwards.
+
 ## Where things are (index.html)
 
 - **`PROJECTS` array** (~line 640 onward): the entire data model. Each project: `{ id, title, type, year, art (emoji fallback), artBg (CSS gradient), img/img2 (art URLs), description, tags, link/linkLabel/link2/link2Label, tasks[] }`.

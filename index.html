@@ -120,6 +120,7 @@
     height: calc(100vh - 150px - 260px); /* header ~150, hand ~260 */
     height: calc(100dvh - 150px - 260px);
     min-height: 380px;
+    transition: height .5s ease;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -180,6 +181,108 @@
     opacity: .7;
   }
   .field.occupied .field-hint { opacity: 0; }
+
+  /* ---------- landing: intro in the field, no hand dealt yet ---------- */
+  .intro {
+    position: absolute; inset: 0;
+    display: flex; align-items: flex-start; justify-content: center;
+    gap: clamp(18px, 4vw, 48px);
+    padding: clamp(14px, 3vw, 32px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold-soft) transparent;
+    z-index: 4;
+    transition: opacity .45s ease, transform .45s ease;
+  }
+  .intro > * { margin-block: auto; }
+  .field.landing .field-hint { opacity: 0; }
+  /* no hand yet: let the field use the empty hand space */
+  body.landing .table-area { height: calc(100vh - 150px - 64px); height: calc(100dvh - 150px - 64px); }
+  body.landing .field { max-height: 580px; }
+  body.landing .hand-hint { bottom: 22px; }
+  .field:not(.landing) .intro {
+    opacity: 0; transform: translateY(-14px); pointer-events: none;
+  }
+  .intro[hidden] { display: none; }
+  .intro-card {
+    flex-shrink: 0;
+    width: clamp(130px, 15vw, 175px);
+    aspect-ratio: 150 / 215;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 14px 26px rgba(0,0,0,0.6));
+    animation: introFloat 4s ease-in-out infinite;
+  }
+  @keyframes introFloat {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -8px; }
+  }
+  .intro-card .card-back-design { flex-direction: column; gap: 6px; }
+  .intro-card .monogram {
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4vw, 46px);
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .intro-card .emblem { font-size: 18px; }
+  .intro-body { max-width: 540px; min-width: 0; }
+  .intro-body .kicker {
+    font-size: 11.5px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 6px;
+  }
+  .intro-body h2 {
+    font-family: var(--font-display); font-weight: 400;
+    font-size: clamp(22px, 3vw, 32px);
+    margin-bottom: 8px;
+  }
+  .intro-body p {
+    color: var(--ink-dim);
+    font-size: clamp(13px, 1.5vw, 14.5px);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+  .intro-stats {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .intro-stats div {
+    padding: 6px 12px;
+    border: 1px solid var(--gold-soft);
+    border-radius: 10px;
+    background: rgba(212, 175, 106, 0.06);
+    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+  .intro-stats b {
+    display: block;
+    font-family: var(--font-display); font-weight: 400;
+    font-size: 17px; letter-spacing: 0; text-transform: none;
+    color: var(--ink);
+  }
+  .intro-facts {
+    list-style: none;
+    font-size: 13px; line-height: 1.55;
+    color: var(--ink-dim);
+    margin-bottom: 16px;
+  }
+  .intro-facts li { padding-left: 16px; position: relative; }
+  .intro-facts li::before {
+    content: '✦'; position: absolute; left: 0; top: 1px;
+    font-size: 10px; color: var(--gold);
+  }
+  .intro-facts strong { color: var(--ink); font-weight: 500; }
+  .start-btn {
+    font-size: 14px;
+    padding: 12px 26px;
+    animation: startPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes startPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 106, 0.45); }
+    50%      { box-shadow: 0 0 0 10px rgba(212, 175, 106, 0); }
+  }
+  .start-note {
+    display: inline-block; margin-left: 12px;
+    font-size: 11.5px; letter-spacing: 1px; color: var(--ink-dim);
+  }
 
   /* ---------- active project banner (task mode) ---------- */
   .project-banner {
@@ -576,6 +679,14 @@
     header { padding: 10px 18px 9px; margin-top: 10px; }
     header .links { gap: 6px; font-size: 11.5px; }
     header .links a { padding: 4px 9px; }
+    .intro { padding: 16px 14px; }
+    body.landing .table-area { height: calc(100vh - 132px - 44px); height: calc(100dvh - 132px - 44px); }
+    body.landing .hand-hint { bottom: 14px; }
+    .intro-card { display: none; }
+    .intro-body { text-align: center; }
+    .intro-stats { justify-content: center; }
+    .intro-facts { text-align: left; display: inline-block; font-size: 12.5px; }
+    .start-note { display: block; margin: 8px 0 0; }
     .hand-area { height: 192px; }
     .hand { bottom: 26px; }
     .hand-hint { bottom: 186px; font-size: 10px; }
@@ -602,7 +713,7 @@
   }
 </style>
 </head>
-<body>
+<body class="landing">
 
 <div class="stars" id="stars"></div>
 
@@ -618,7 +729,32 @@
 </header>
 
 <main class="table-area">
-  <div class="field" id="field">
+  <div class="field landing" id="field">
+    <section class="intro" id="intro" aria-label="About me">
+      <div class="intro-card" aria-hidden="true">
+        <div class="card-back-design">
+          <span class="monogram">SN</span>
+          <span class="emblem">✦</span>
+        </div>
+      </div>
+      <div class="intro-body">
+        <div class="kicker">Player One · Senior Game / Tech Designer</div>
+        <h2>Hi, I'm Son.</h2>
+        <p>Senior Game / Tech Designer with a track record of delivering gameplay experiences: systems, mechanics, abilities, camera and controls, from prototype to live-ops. Driven by player psychology and by pushing what interactive entertainment can do.</p>
+        <div class="intro-stats">
+          <div><b id="statYears">7+</b>years in games</div>
+          <div><b id="statProjects">11</b>projects</div>
+          <div><b>UE · Unity</b>engines</div>
+        </div>
+        <ul class="intro-facts">
+          <li><strong>Now:</strong> 3C Designer on Fortnite Infinite (Epic Games) · Technical Designer at Big Dumb Game</li>
+          <li><strong>Worked on:</strong> Marvel's Wolverine, Marvel's Midnight Suns, SpongeBob: The Cosmic Shake, Little Hope, House of Ashes, BloodLoop, Mahokenshi</li>
+          <li><strong>Based in:</strong> Ho Chi Minh City, Vietnam · B.S. Computer Science &amp; Engineering</li>
+        </ul>
+        <button class="btn btn-primary start-btn" id="startBtn">▶ Start Game</button>
+        <span class="start-note">Deals my projects as a hand of cards</span>
+      </div>
+    </section>
     <div class="project-banner" id="projectBanner">
       <div class="pb-thumb" id="pbThumb"></div>
       <div class="pb-info">
@@ -646,7 +782,7 @@
 </main>
 
 <div class="hand-area">
-  <div class="hand-hint" id="handHint">Your hand — pick a project</div>
+  <div class="hand-hint" id="handHint">Press Start Game to deal your hand</div>
   <div class="hand" id="hand"></div>
 </div>
 
@@ -1186,7 +1322,23 @@ document.addEventListener('keydown', e => {
   else if (mode === 'tasks') exitTaskMode();
 });
 
-buildHand();
+/* ---------- landing: intro first, hand dealt on Start ---------- */
+const intro    = document.getElementById('intro');
+const startBtn = document.getElementById('startBtn');
+document.getElementById('statYears').textContent = (new Date().getFullYear() - 2019) + '+';
+document.getElementById('statProjects').textContent = PROJECTS.length;
+
+function startGame() {
+  if (!field.classList.contains('landing')) return;
+  field.classList.remove('landing');
+  document.body.classList.remove('landing');
+  handHint.textContent = 'Your hand — pick a project';
+  buildHand();
+  // after the fade, drop the intro from layout and focus order
+  setTimeout(() => { intro.hidden = true; }, 450);
+}
+startBtn.addEventListener('click', startGame);
+
 window.addEventListener('resize', () => layoutHand());
 </script>
 </body>
