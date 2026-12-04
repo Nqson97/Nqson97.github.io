@@ -15,7 +15,7 @@ Everything lives in **one file**: `index.html` (~1050+ lines). No build step, no
 
 ## Landing state (added Dec 2026)
 
-The page opens on a **landing** state: `<body class="landing">` and `.field.landing`. The play field shows `#intro` (an "SN" card back, a short CV-based bio, stat chips and a `#startBtn` **Start Game** button) and **no hand is dealt**. While landing, `body.landing` makes the field taller (it borrows the empty hand space). `startGame()` removes both `landing` classes, calls `buildHand()` (cards deal in with the existing animation) and sets `#intro` hidden after the fade. The stat chips are computed: years = current year − 2019, projects = `PROJECTS.length`. Update the intro's "Now:" and "Worked on:" lines by hand when the CV changes.
+The page opens on a **landing** state: `<body class="landing">` and `.field.landing`. The play field shows `#intro` (an "SN" card back, a short CV-based bio, stat chips and a `#startBtn` button labelled **Deal My Work** — the user chose this wording over "Start Game" in Dec 2026) and **no hand is dealt**. While landing, `body.landing` makes the field taller (it borrows the empty hand space). `startGame()` removes both `landing` classes, calls `buildHand()` (cards deal in with the existing animation) and sets `#intro` hidden after the fade. The stat chips are computed: years = current year − 2019, projects = `PROJECTS.length`. Update the intro's "Now:" and "Worked on:" lines by hand when the CV changes.
 
 **Smoke tests must click `#startBtn` first** — before that there are 0 cards in the hand.
 
