@@ -218,11 +218,11 @@
   }
   .intro-card .card-back-design {
     flex-direction: column; justify-content: flex-start;
-    gap: 8px; padding: 16px 16px 0;
+    gap: 6px; padding: 14px 14px 0;
   }
   .intro-card .photo {
-    width: 100%; aspect-ratio: 1;
-    object-fit: cover; display: block;
+    width: 100%; aspect-ratio: 4 / 5;
+    object-fit: cover; object-position: 50% 20%; display: block;
     border-radius: 6px;
     border: 1px solid rgba(212, 175, 106, 0.55);
     box-shadow: 0 4px 12px rgba(0,0,0,0.45);
@@ -230,12 +230,12 @@
   }
   .intro-card .monogram {
     font-family: var(--font-display);
-    font-size: clamp(26px, 3vw, 34px);
+    font-size: clamp(22px, 2.4vw, 28px);
     line-height: 1;
     color: var(--gold);
     letter-spacing: 2px;
   }
-  .intro-card .emblem { font-size: 14px; }
+  .intro-card .emblem { display: none; }
   .intro-body { max-width: 640px; min-width: 0; }
   .intro-body .kicker {
     font-size: 13px; letter-spacing: 2.5px; text-transform: uppercase;
